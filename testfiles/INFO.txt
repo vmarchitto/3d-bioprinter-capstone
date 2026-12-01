@@ -1,0 +1,34 @@
+NOSE MK3S+ M LOGO CONVERSION — REVIEW NOTES
+
+Source file: 3MF_-_M.gcode (PrusaSlicer M project)
+Reference file: guidedMscleGrid(1).gcode (previous successful test)
+
+Outputs:
+- NOSE_M_50mm_DRY_RUN_NO_EXTRUSION.gcode: XY-only external outline, no E, no Z, no homing or heating
+- NOSE_M_50mm_PILOT_THEORETICAL_EXTRUSION.gcode: same outline, theoretical E based on geometry
+- NOSE_M_50mm_Toolpath_Preview.png: the EXACT extracted outline from uploaded G-code, not the original image
+- NOSE_M_50mm_coordinates.csv: geometry
+
+Dimensions: 50.000 mm X 40.448 mm.
+Path: 251.947 mm, 68 segments, one continuous loop (no infill).
+Z is deliberately NOT commanded. Establish verified print Z manually, with the actual needle and support surface.
+Start location: from print-head current XY, near the M's top-left. The file then moves a little to the left/up and out as far as 50mm right and 40mm down relative to the logo box.
+No travel retractions, priming, unsupported bed temperatures, auto-home, or idle delay.
+The contour was extracted from FIRST LAYER (external perimeter) of the 15-layer PLA file, then enlarged to 50 mm.
+There may be additional contours/details in the original logo that are intentionally omitted for pilot simplicity.
+
+Menzel setup: M302 S0; M203 X1 Y1 E0.2; M92 E25600; G92 E0. Files use G91 / M83 relative XYZ/E during movement, then restore absolute. Even with your team's successful use of the setup, E values in the prior slicer G-code are filament-length units and should NOT be copied directly under E25600.
+
+EXTRUSION MODEL (UNVALIDATED): syringe radius=8.0 mm, bead width=0.15 mm, layer height=0.06 mm, cross-section (rectangular approximation)=0.009000 mm2.
+Nominal ink volume across full outline=2.26752 mm3 (~2.26752 microliters), nominal piston travel=0.011278 mm; in Menzel E units (centimeters), E_total=0.00112777.
+This is a THEORETICAL minimum geometric estimate, not an empirical extrusion calibration. Plunger compliance, pressure, syringe dead volume, and ink rheology can significantly change output.
+
+BEFORE RUNNING ANY FILE:
+1. Verify correct printer firmware and printer connected without faults; check M115/M105/M503.
+2. Verify homing safety, syringe and probe clearances, physical platen free space, and that the 50x40.4 mm path fits.
+3. Run the DRY_RUN file with needle safely clear of the print surface, no syringe load.
+4. Reposition to tested surface gap, confirm actual extrusion volume per 10-50mm line with your ink.
+5. ONLY THEN assess the PILOT file and adjust E for deposition from measured results.
+STOP immediately if press binds, needle touches surface, or syringe pressure spikes.
+
+Warning: the original NOSE 6-well model provides only ~35mm printable region. A 50mm logo will not fit inside that well.
