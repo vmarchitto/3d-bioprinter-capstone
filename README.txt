@@ -60,3 +60,34 @@ Future student teams are encouraged to document changes to firmware, hardware, a
 Please record successful and unsuccessful tests, update setup instructions when modifications are made, and clearly distinguish experimentally verified parameters from untested configurations.
 
 **Safety:** The G-code and extrusion settings in this repository are experimental. Confirm mechanical clearance, syringe pressure, and motor movement before running modified printing commands.
+
+## Additional Notes:
+Initial project take-off developed by Val Marchitto, Jack Paoli, Mikaela Dodson, and Samantha Whisenand under Dr. Duncan Davis-Hall.
+We wish luck to the biobuilders who will continue this project. Calibration is incomplete.  
+
+# Simple flash instructions:
+
+1. Connect printer using a USB-A to USB-B
+2. Create build locally, build will create a .hex file
+3. Open configuration in prusa
+4. Press flash printer firmware, browse, select generated .hex file
+
+# G-code Notes:
+1. Requires Pronterface: https://github.com/kliment/Printrun/releases/tag/printrun-2.2.0
+2. Connect using same USB
+3. Select correct COM (can find in device manager, or, it's the COM that wasn't there before)
+4. Choose baud rate 115200 
+5. Upload .stl into prusa
+6. Have prusa develop initial gcode
+7. Open gcode and modify based on extrusion and movement tests before printing
+
+# Initial printing parameters(adjust these as necessary):
+1. Initial syringe fill: 2 mL 
+2. Syringe radius: 0.8 cm 
+3. Total nozzle length: 26 mm
+4. Layer height: 0.06 mm 
+5. Print speed: 20 mm/s 
+6. Nozzle diameter: 0.15 mm 
+7. Infill: 100%
+8. Extrusion multiplier: 0.5
+9. Retraction: Disabled 
